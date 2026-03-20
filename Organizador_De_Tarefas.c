@@ -8,15 +8,17 @@ int main(){
     int limit = 0;
     char status[100][100];
     char tarefas[100][100];
+    int concluir;
     int altera;
 
-    while (opcao != 4){
+    while (opcao != 5){
 
         printf("\n***************Organizador de Tarefas***************\n"
         "1)Adicionar Tarefa\n"
         "2)Ver status das Tarefas\n"
         "3)Marcar tarefa como concluida\n"
-        "4)Sair\n"
+        "4)Alterar tarefa\n"
+        "5)Sair\n"
         "Digite sua opcao: ");
 
         scanf("%i", &opcao);
@@ -29,7 +31,7 @@ int main(){
 
             if(limit == 0){
             system("cls");
-            printf("\n***************Adicionar Tarefas a lista***************\n"
+            printf("\n***************Adicionar Tarefas a lista***************\n\n"
             "Quantas tarefas quer Adicionar? ");
 
             scanf("%i", &limit);
@@ -51,7 +53,7 @@ int main(){
             } else{
 
                 system("cls");
-                printf("\n***************Adicionar Tarefas a lista***************\n"
+                printf("\n***************Adicionar Tarefas a lista***************\n\n"
                 "Quer adicionar mais quantas tarefas? ");
 
                 scanf("%i", &limit2);
@@ -81,41 +83,85 @@ int main(){
         case 2:{
 
             system("cls");
-            printf("\n***************Status da Lista de Tarefas***************\n");
+            printf("\n***************Status da Lista de Tarefas***************\n\n");
 
-            for(int i = 0; i < limit; i++){
-                printf("Tarefa %i): %s ---> %s \n", i +1, tarefas[i], status[i]);
-            }
+            if(limit==0){
+                printf("Ainda nao ha Tarefas registradas!\n");
+            }else{
 
-            system("pause");
-            
+                for(int i = 0; i < limit; i++){
+                    printf("Tarefa %i): %s ---> %s \n", i +1, tarefas[i], status[i]);
+                }
+
+                system("pause");
+            }  
+
             break;
         }
         case 3:{
 
             system("cls");
-            printf("\n***************Alterar Status da Lista de Tarefas***************\n");
-            for(int i = 0; i < limit; i++){
-                printf("Tarefa %i): %s ---> %s \n", i +1, tarefas[i], status[i]);
+            printf("\n***************Alterar Status da Lista de Tarefas***************\n\n");
+
+            if(limit==0){
+                printf("Ainda nao ha Tarefas registradas!\n");
+
+            }else{
+
+                for(int i = 0; i < limit; i++){
+                    printf("Tarefa %i): %s ---> %s \n", i +1, tarefas[i], status[i]);
+                }
+                
+                printf("\nSelecione uma das tarefas para dar como (CONCLUIDA): ");
+                scanf("%i", &concluir);
+
+                while (concluir < 1|| concluir > limit){
+                    printf("\nNao ha essa tarefa disponivel! \n");
+                    printf("Digite novamente: ");
+                    scanf("%i", &concluir);
+                }
+
+                strcpy(status[concluir -1], "  CONCLUIDA");
+
+                printf("\nStatus alterado com sucesso!");
             }
-            
-            printf("\nSelecione uma das tarefas para dar como (CONCLUIDA): ");
-            scanf("%i", &altera);
-
-            while (altera < 1|| altera > limit){
-                printf("\nNao ha essa tarefa disponivel! \n");
-                printf("Digite novamente: ");
-                scanf("%i", &altera);
-            }
-
-            strcpy(status[altera -1], "  CONCLUIDA");
-
-            printf("\nStatus alterado com sucesso!");
             break;
         }
 
-
         case 4:{
+
+            system("cls");
+            printf("\n***************Alterar Tarefa da Lista***************\n\n");
+
+            if(limit==0){
+                printf("Ainda nao ha Tarefas registradas!\n");
+
+            }else{
+                for(int i = 0; i < limit; i++){
+                    printf("Tarefa %i): %s ---> %s \n", i +1, tarefas[i], status[i]);
+                }
+                
+                printf("\nDigite a Tarefa que deseja alterar: ");
+                scanf("%i", &altera);
+
+                while (altera < 1 || altera > limit){
+                printf("\nNao ha essa tarefa disponivel! \n");
+                printf("Digite novamente: ");
+                scanf("%i", &altera);
+                }   
+
+                printf("Alterando a Tarefa %i): ", altera);
+                scanf(" %[^\n]", tarefas[altera - 1]);
+
+                strcpy(status[altera - 1], "  PENDENTE");
+
+            }
+                
+            printf("\nAlteracao feita com sucesso!");
+            break;
+        }
+
+        case 5:{
 
             printf("\nPrograma Finalizado!");
 

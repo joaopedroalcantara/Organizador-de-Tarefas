@@ -43,3 +43,37 @@ Implementar a lógica de cada opção do menu, garantindo que cada funcionalidad
 
 Realizar o refinamento final do sistema, melhorando a sintaxe e a organização do código, corrigindo possíveis bugs e otimizando as funcionalidades já implementadas.
 
+
+
+### Sistema "Organizador de Tarefas – 2ª versão"
+
+
+
+Partindo para 2ª versão do sistema, irei atribuir mais funções e torna-lo algo mais robusto e completo, adicionando novas funcionalidades e expandindo o raio de conhecimento que posso praticar.
+
+
+
+
+
+##### Passo 1:
+
+
+
+Adicionar ao Menu de opções, a nova funcionalidade do sistema, como:
+
+
+
+* Alterar Tarefa
+
+
+
+##### Passo 2:
+
+Implementar a lógica de cada opção nova do menu, garantindo que cada funcionalidade execute corretamente suas novas propostas.
+
+
+
+##### Passo 3:
+
+Adicionar melhorias ao código, solicitando que os itens dos botões que necessitem de uma tarefa para ter alguma interação direta, tenha no mínimo uma tarefa já escrita. E também consistir que o usuário selecione uma das tarefas ou que digite um numero compatível ao limite do programa.
+
